@@ -1,0 +1,24 @@
+# Web Scraping Kütüphaneleri
+selenium==4.15.2
+beautifulsoup4==4.12.2
+requests==2.31.0
+aiohttp==3.9.1
+lxml==4.9.3
+
+# Veri İşleme
+pandas==2.1.3
+numpy==1.26.2
+
+# Async İşlemler
+asyncio==3.4.3
+aiofiles==23.2.1
+
+# WebDriver Yönetimi
+webdriver-manager==4.0.1
+
+# Veri Depolama
+openpyxl==3.1.2
+xlsxwriter==3.1.9
+
+# Performans
+httpx==0.25.2

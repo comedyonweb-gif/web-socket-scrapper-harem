@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kendi Sitenizde Kullanım Örneği</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .demo-section {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-top: 30px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        
+        iframe {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-section">
+        <h1>🌐 Kendi Sitenizde Altın Fiyatlarını Gösterme</h1>
+        
+        <h2>1️⃣ Iframe ile Widget Ekleme (En Kolay)</h2>
+        <p>Kendi sitenize aşağıdaki kodu yapıştırın:</p>
+        <pre><code>&lt;iframe 
+    src="http://localhost:5000/widget" 
+    width="400" 
+    height="250" 
+    frameborder="0"
+    style="border-radius: 15px;"
+&gt;&lt;/iframe&gt;</code></pre>
+        
+        <p><strong>Canlı Önizleme:</strong></p>
+        <iframe src="/widget" width="400" height="250" frameborder="0"></iframe>
+        
+        <h2>2️⃣ JavaScript ile API Kullanımı</h2>
+        <p>Kendi özel tasarımınızı yapmak için API'yi kullanın:</p>
+        <pre><code>&lt;div id="gold-prices"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+async function loadGoldPrices() {
+    try {
+        const response = await fetch('http://localhost:5000/api/gold-price');
+        const data = await response.json();
+        
+        document.getElementById('gold-prices').innerHTML = `
+            &lt;h3&gt;${data.urun}&lt;/h3&gt;
+            &lt;p&gt;Alış: ${data.alis} ₺&lt;/p&gt;
+            &lt;p&gt;Satış: ${data.satis} ₺&lt;/p&gt;
+            &lt;p&gt;Değişim: ${data.degisim}&lt;/p&gt;
+            &lt;small&gt;Güncelleme: ${data.son_guncelleme}&lt;/small&gt;
+        `;
+    } catch (error) {
+        console.error('Hata:', error);
+    }
+}
+
+// İlk yükleme
+loadGoldPrices();
+
+// Her 30 saniyede bir güncelle
+setInterval(loadGoldPrices, 30000);
+&lt;/script&gt;</code></pre>
+        
+        <h2>3️⃣ JSON API Kullanımı</h2>
+        <p>API endpoint: <code>http://localhost:5000/api/gold-price</code></p>
+        <p>Dönen veri formatı:</p>
+        <pre><code>{
+  "tarih": "2025-12-12 12:35:00",
+  "urun": "HAS ALTIN",
+  "alis": "5898.120",
+  "satis": "5920.840",
+  "degisim": "%1.48",
+  "son_guncelleme": "2025-12-12 12:41:25"
+}</code></pre>
+        
+        <h2>4️⃣ WordPress için</h2>
+        <p>WordPress editöründe HTML bloğu ekleyin ve iframe kodunu yapıştırın.</p>
+        
+        <h2>5️⃣ Diğer Platformlar</h2>
+        <ul>
+            <li><strong>React/Vue/Angular:</strong> axios veya fetch ile API'yi kullanın</li>
+            <li><strong>PHP:</strong> <code>file_get_contents()</code> ile JSON çekin</li>
+            <li><strong>Python:</strong> <code>requests</code> kütüphanesi ile</li>
+        </ul>
+        
+        <h2>⚙️ Önemli Notlar</h2>
+        <ul>
+            <li>Sunucu 5 dakikada bir otomatik veri günceller</li>
+            <li>CORS aktif - farklı domainlerden erişilebilir</li>
+            <li><code>localhost:5000</code> yerine sunucu IP'nizi kullanın</li>
+            <li>Production için <code>gunicorn</code> veya <code>nginx</code> kullanın</li>
+        </ul>
+    </div>
+</body>
+</html>

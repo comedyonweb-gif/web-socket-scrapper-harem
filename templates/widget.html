@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Altın Fiyatları Widget</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 10px;
+        }
+        
+        .widget {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .widget-header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .widget-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .widget-subtitle {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        
+        .prices {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .price-item {
+            flex: 1;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .price-label {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .price-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .change-info {
+            text-align: center;
+            padding: 10px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .update-time {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="widget" id="widget">
+        <div class="widget-header">
+            <div class="widget-title">💰 Altın Fiyatları</div>
+            <div class="widget-subtitle" id="productName">Yükleniyor...</div>
+        </div>
+        
+        <div class="prices">
+            <div class="price-item">
+                <div class="price-label">ALIŞ</div>
+                <div class="price-value" id="buyPrice">-</div>
+            </div>
+            <div class="price-item">
+                <div class="price-label">SATIŞ</div>
+                <div class="price-value" id="sellPrice">-</div>
+            </div>
+        </div>
+        
+        <div class="change-info" id="changeInfo">-</div>
+        
+        <div class="update-time" id="updateTime">-</div>
+    </div>
+
+    <script>
+        async function loadWidget() {
+            try {
+                const response = await fetch('/api/gold-price');
+                const data = await response.json();
+                
+                if (data.alis && data.satis) {
+                    document.getElementById('productName').textContent = data.urun || 'Altın';
+                    document.getElementById('buyPrice').textContent = data.alis + ' ₺';
+                    document.getElementById('sellPrice').textContent = data.satis + ' ₺';
+                    document.getElementById('changeInfo').textContent = 'Değişim: ' + (data.degisim || 'N/A');
+                    document.getElementById('updateTime').textContent = '🔄 ' + (data.son_guncelleme || 'N/A');
+                }
+            } catch (error) {
+                console.error('Widget yükleme hatası:', error);
+            }
+        }
+        
+        // İlk yükleme
+        loadWidget();
+        
+        // Çok hızlı yenileme (1 saniyede bir - gercek zamanlı WebSocket için)
+        setInterval(loadWidget, 1000);
+    </script>
+</body>
+</html>
